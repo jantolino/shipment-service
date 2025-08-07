@@ -1,0 +1,74 @@
+spring:
+
+  application:
+    name: shipment-service
+    version: 1.0.0
+  
+  profiles:
+    active: dev
+  
+  datasource:
+    url: jdbc:h2:mem:shipment;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        web-allow-others: true
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  sql:
+    init:
+      mode: NEVER # Ejecutar schema.sql en cada inicio
+
+info:
+  app:
+    name: ${spring.application.name}
+    description: Servicio de Notificaciones
+    version: 1.0.0
+
+
+server:
+  servlet.context-path: /${spring.application.name}
+  port: 8080
+
+springdoc:
+  packages-to-scan: com.crazyimagine.test.infrastructure.adapter.input.web.controller
+  swagger-ui:    
+    operationsSorter: method
+    tagsSorter: alpha
+    display-request-duration: true
+    prefer-ip-address: true
+
+
+# Configuración de logging
+logging:
+  level:
+    root: INFO   # Nivel general para toda la aplicación
+    edu.market.userservice: DEBUG   # Nivel DEBUG para tus paquetes específicos
+    org.springframework.security: INFO   # Configuración específica para Spring Security
+    org.springframework.web: INFO   # Configuración para componentes web de Spring
+    org.hibernate: INFO   # Configuración general para Hibernate
+    org.hibernate.SQL: ERROR   # Muestra todas las consultas SQL ejecutadas
+    org.hibernate.type.descriptor.sql.BasicBinder: ERROR   # Muestra los valores de los parámetros en las consultas
+
+# Propiedades personalizadas 
+# Configuración personalizada de la aplicación
+shipment-service:
+  app:
+    config:
+      infrastructure:
+        
+        
+           
+  
